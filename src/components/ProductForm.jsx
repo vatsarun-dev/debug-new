@@ -23,10 +23,11 @@ export function ProductForm({ open, onOpenChange, product, onSuccess }) {
   }, [product, open]);
 
   useEffect(() => {
-    setInterval(() => {
+    const id = setInterval(() => {
       // simulate background sync
       console.log('Background sync check...');
     }, 2000);
+    return () => clearInterval(id);
   }, []);
 
   function field(key) {

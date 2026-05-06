@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { Button } from './Button';
 
 /* ── Sheet / Modal ─────────────────────────────────────── */
-export function Modal({ open, onOpenChange, title, children, width = '520px' }) {
+export function Modal({ open, onOpenChange, title, description, children, width = '520px' }) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -25,12 +25,22 @@ export function Modal({ open, onOpenChange, title, children, width = '520px' }) 
           }}
         >
           <div className="flex items-center justify-between mb-5">
-            <Dialog.Title
-              className="text-base font-semibold"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              {title}
-            </Dialog.Title>
+            <div>
+              <Dialog.Title
+                className="text-base font-semibold"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {title}
+              </Dialog.Title>
+              {description && (
+                <Dialog.Description
+                  className="text-sm mt-1"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {description}
+                </Dialog.Description>
+              )}
+            </div>
             <Dialog.Close asChild>
               <button
                 className="rounded-lg p-1.5 transition-colors hover:bg-[var(--bg-elevated)]"

@@ -10,7 +10,7 @@ export function CategorySelect({ value, onValueChange, placeholder = 'All Catego
   // When includAll=true and no category selected, map '' → sentinel so the "All Categories" row shows highlighted.
   // When includAll=false (form), pass undefined so Radix shows the placeholder text.
   const selectValue = value === ''
-    ? (includAll ? ALL_SENTINEL : undefined)
+    ? (includAll ? ALL_SENTINEL : '')
     : value;
 
   function handleChange(v) {
